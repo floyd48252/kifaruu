@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kifaru Mabati - Iron Sheets, Tanks, Cement & Fencing</title>
+<style>
+  :root{
+    --primary:#0f172a;
+    --secondary:#1e40af;
+    --accent:#f59e0b;
+    --bg:#ffffff;
+    --bg-light:#f8fafc;
+    --text:#1f2937;
+    --text-light:#6b7280;
+    --card:#ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Segoe UI',sans-serif}
+  body{background:var(--bg-light);color:var(--text);line-height:1.6}
+  
+  /* Navigation */
+  nav{background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100}
+  nav ul{display:flex;justify-content:center;gap:3rem;padding:1rem;list-style:none;max-width:1200px;margin:auto}
+  nav a{text-decoration:none;color:var(--text);font-weight:600;transition:color .3s;font-size:.95rem;padding:.5rem}
+  nav a:hover{color:var(--accent)}
+  nav a.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3rem}
+  
+  header{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#fff;padding:5rem 1rem 3rem;text-align:center;box-shadow:var(--shadow-lg)}
+  header h1{font-size:3.5rem;margin-bottom:.5rem;font-weight:800;letter-spacing:-.5px}
+  header p{opacity:.95;font-size:1.15rem;margin:.3rem 0;font-weight:500}
+  header img{max-width:100%;height:auto}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:1rem;transition:all .3s ease;cursor:pointer;border:none;font-size:.95rem;min-height:44px;display:flex;align-items:center;justify-content:center}
+  .btn:hover{opacity:.85;transform:translateY(-3px);box-shadow:0 15px 30px rgba(245,158,11,0.3)}
+  .btn-secondary{background:var(--secondary);color:#fff}
+  .btn-secondary:hover{box-shadow:0 15px 30px rgba(30,64,175,0.3)}
+  .container{max-width:1200px;margin:auto;padding:3rem 1rem}
+  h2{color:var(--primary);margin-bottom:2rem;text-align:center;font-size:2.5rem;font-weight:700;position:relative;padding-bottom:1rem}
+  h2::after{content:'';width:60px;height:4px;background:var(--accent);position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:2px}
+  .section{margin-bottom:5rem;scroll-margin-top:80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+  .image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem}
+  .image-item{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
+  .image-item:hover{transform:translateY(-12px);box-shadow:var(--shadow-lg)}
+  .image-item img{width:100%;height:200px;object-fit:cover}
+  .image-label{padding:1rem;background:var(--card);text-align:center;font-weight:600;color:var(--primary);border-top:3px solid var(--accent)}
+  
+  /* Products Grid - Images with Prices */
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-bottom:2rem}
+  .product-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:all .3s ease;display:flex;flex-direction:column}
+  .product-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+  .product-img{width:100%;height:200px;object-fit:cover;display:block}
+  .product-card h3{color:var(--primary);padding:1rem 1rem 0;font-size:1.1rem;font-weight:700;margin:0}
+  .product-type{color:var(--text-light);font-size:.85rem;padding:0 1rem;margin:.3rem 0;font-weight:500}
+  .product-card .price{display:block;padding:0 1rem;color:var(--accent);font-size:1.3rem;font-weight:700;margin:.5rem 0}
+  .product-card .unit{color:var(--text-light);font-size:.8rem;font-weight:400;margin-left:.3rem}
+  .product-card .btn{margin:1rem;padding:.8rem 1.5rem;font-size:.9rem}
+  
+  @media(max-width:600px){.products-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}}
+  .card{background:var(--card);border-radius:12px;padding:2rem;box-shadow:var(--shadow);transition:all .3s ease;border-top:4px solid transparent}
+  .card:hover{box-shadow:var(--shadow-lg);transform:translateY(-5px);border-top-color:var(--accent)}
+  .card h3{color:var(--primary);margin-bottom:1rem;font-size:1.3rem;font-weight:700}
+  ul{list-style:none}
+  li{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px dashed #e5e7eb;font-size:.95rem}
+  li:last-child{border:none}
+  li span:first-child{font-weight:500;color:var(--text)}
+  .price{font-weight:bold;color:var(--accent);font-size:1rem}
+  .note{background:linear-gradient(135deg,#fef3c7 0%,#fcd34d 100%);border-left:4px solid var(--accent);padding:1.5rem;border-radius:8px;margin:2rem auto;text-align:center;font-weight:bold;max-width:600px;color:#92400e;box-shadow:var(--shadow)}
+  footer{background:var(--primary);color:#fff;text-align:center;padding:3rem 1rem;margin-top:5rem}
+  footer p{margin:.5rem 0}
+  .contact-bar{position:fixed;bottom:20px;right:20px;display:flex;gap:.5rem;z-index:999}
+  .contact-bar a{background:var(--accent);color:#fff;padding:1.2rem;border-radius:50%;text-decoration:none;font-weight:bold;box-shadow:var(--shadow-lg);transition:transform .3s ease,background .3s ease;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+  .contact-bar a:hover{transform:scale(1.15);background:var(--secondary)}
+  .category-label{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:1.2rem;border-radius:8px;text-align:center;margin-bottom:2rem;font-size:1.3rem;font-weight:bold}
+  
+  /* Company Info Section */
+  .company-info{background:linear-gradient(135deg,rgba(30,64,175,0.05) 0%,rgba(245,158,11,0.05) 100%);border-radius:12px;padding:2rem;margin:2rem 0;border-left:4px solid var(--accent)}
+  .company-info h3{color:var(--primary);margin-bottom:1rem;font-size:1.5rem}
+  .company-info p{color:var(--text-light);line-height:1.8;margin-bottom:.8rem}
+  
+  /* Testimonials */
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-bottom:2rem}
+  .testimonial-card{background:var(--card);padding:2rem;border-radius:12px;box-shadow:var(--shadow);border-left:4px solid var(--accent);transition:all .3s ease}
+  .testimonial-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-5px)}
+  .testimonial-card .stars{color:var(--accent);font-size:1.3rem;margin-bottom:.5rem;letter-spacing:.2rem}
+  .testimonial-card .text{color:var(--text);font-style:italic;margin-bottom:1rem;line-height:1.8}
+  .testimonial-card .author{color:var(--primary);font-weight:700;margin-bottom:.3rem}
+  .testimonial-card .role{color:var(--text-light);font-size:.9rem}
+  
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin:2rem 0}
+  .stat-box{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:2rem;border-radius:12px;text-align:center;box-shadow:var(--shadow)}
+  .stat-box .number{font-size:2.5rem;font-weight:700;margin-bottom:.5rem}
+  .stat-box .label{font-size:1rem;opacity:.9}
+  
+  /* TABLET - 768px and below */
+  @media(max-width:768px){
+    header{padding:3rem 1rem 2rem}
+    header h1{font-size:2.2rem;margin-bottom:.5rem}
+    header p{font-size:1rem}
+    header img{width:120px;height:120px}
+    h2{font-size:1.8rem;margin-bottom:1.5rem}
+    nav ul{gap:1.5rem;flex-wrap:wrap;padding:.8rem}
+    nav a{font-size:.9rem}
+    .container{padding:2rem 1rem}
+    .products-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+    .product-card .btn{padding:.7rem 1.2rem;font-size:.85rem}
+    .testimonials-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+    .stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .stat-box{padding:1.5rem}
+    .stat-box .number{font-size:2rem}
+    .stat-box .label{font-size:.9rem}
+    .company-info{padding:1.5rem;margin:1.5rem 0}
+    .company-info h3{font-size:1.3rem;margin-bottom:.8rem}
+    .grid,.image-grid{grid-template-columns:1fr}
+    .contact-bar{flex-direction:column;gap:.8rem;bottom:15px;right:15px}
+    .contact-bar a{padding:1rem;font-size:1.3rem}
+    .btn{padding:.9rem 1.8rem;font-size:.9rem}
+    .note{padding:1.2rem;margin:1.5rem auto;font-size:.95rem}
+  }
+
+  /* MOBILE - 480px and below */
+  @media(max-width:480px){
+    header{padding:2rem 0.8rem 1.5rem}
+    header h1{font-size:1.6rem;letter-spacing:0}
+    header p{font-size:.85rem;margin:.2rem 0}
+    header img{width:100px;height:100px;margin-bottom:.8rem}
+    h2{font-size:1.4rem;padding-bottom:.8rem}
+    h2::after{width:50px}
+    nav{background:var(--bg)}
+    nav ul{gap:.8rem;padding:.5rem .5rem;justify-content:flex-start;overflow-x:auto}
+    nav a{font-size:.75rem;padding:.3rem .6rem}
+    .container{padding:1.5rem 0.8rem}
+    .section{margin-bottom:3rem}
+    .products-grid{grid-template-columns:1fr;gap:1.2rem}
+    .product-card{border-radius:8px}
+    .product-img{height:150px}
+    .product-card h3{font-size:1rem;padding:.8rem 0.8rem 0}
+    .product-type{font-size:.8rem;padding:0 0.8rem}
+    .product-card .price{font-size:1.1rem;padding:0 0.8rem}
+    .product-card .btn{margin:.8rem;padding:.7rem 1rem;font-size:.8rem}
+    .btn{padding:.8rem 1.5rem;font-size:.85rem}
+    .stats{grid-template-columns:1fr;gap:1rem}
+    .stat-box{padding:1.2rem}
+    .stat-box .number{font-size:1.8rem}
+    .stat-box .label{font-size:.8rem}
+    .testimonials-grid{grid-template-columns:1fr;gap:1.2rem}
+    .testimonial-card{padding:1.5rem;border-left:3px solid var(--accent)}
+    .testimonial-card .stars{font-size:1.1rem;margin-bottom:.4rem}
+    .testimonial-card .text{font-size:.9rem;margin-bottom:.8rem}
+    .testimonial-card .author{font-size:.95rem}
+    .testimonial-card .role{font-size:.8rem}
+    .company-info{padding:1.2rem;margin:1rem 0}
+    .company-info h3{font-size:1.2rem;margin-bottom:.6rem}
+    .company-info p{font-size:.9rem;line-height:1.6}
+    .contact-bar{bottom:10px;right:10px;gap:.3rem}
+    .contact-bar a{padding:.8rem;font-size:1.1rem;min-width:45px;min-height:45px}
+    .note{padding:1rem;margin:1rem auto;font-size:.9rem;max-width:100%}
+    footer{padding:2rem 0.8rem}
+    .category-label{padding:1rem;font-size:1.1rem}
+  }
+
+  /* SMALL PHONES - 360px and below */
+  @media(max-width:360px){
+    header h1{font-size:1.4rem}
+    header img{width:90px;height:90px}
+    h2{font-size:1.2rem}
+    nav a{font-size:.7rem;padding:.2rem .4rem}
+    .container{padding:1rem 0.6rem}
+    .products-grid{gap:1rem}
+    .product-card .btn{margin:.6rem}
+    .stats{gap:.8rem}
+    .stat-box{padding:1rem}
+    .stat-box .number{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html" class="active">🏠 Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="gallery.html">📸 Gallery</a></li>
+    <li><a href="contact.html">📧 Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <img src="logo.jpeg" alt="Kifaru Mabati Logo" style="width:150px;height:150px;object-fit:cover;border-radius:50%;margin-bottom:1rem;box-shadow:0 5px 20px rgba(0,0,0,0.2)">
+  <h1>🏭 KIFARU MABATI</h1>
+  <p>Premium Iron Sheets, Water Tanks & Fencing Solutions</p>
+  <p><strong>✅ Free Delivery Nationwide | Quality Guaranteed</strong></p>
+  <a href="https://wa.me/254762160866?text=Hello%20Kifaru%20Mabati%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20order.%20Please%20send%20me%20details%20about%20availability%20and%20pricing.%0A%0AThank%20you!" class="btn" target="_blank">💬 Order Now on WhatsApp</a>
+</header>
+
+<div class="container">
+
+  <div class="note">⭐ Quality First Always! Choose Premium Mabati Products ✅</div>
+
+  <!-- ABOUT COMPANY SECTION -->
+  <div class="section" id="about">
+    <h2>About Kifaru Mabati</h2>
+    <div class="company-info">
+      <h3>🏭 Your Trusted Building Materials Partner</h3>
+      <p>Welcome to <strong>Kifaru Mabati</strong> – your one-stop shop for premium building materials. Since our establishment, we have been dedicated to providing high-quality iron sheets, water tanks, and fencing solutions to customers across Kenya.</p>
+      <p><strong>Our Mission:</strong> To deliver top-grade building materials at competitive prices with exceptional customer service and nationwide free delivery.</p>
+      <p><strong>Why Choose Us?</strong></p>
+      <ul style="list-style:disc;margin-left:2rem;margin-top:.5rem">
+        <li>✅ Premium Quality Products</li>
+        <li>✅ Competitive Pricing</li>
+        <li>✅ Free Delivery Nationwide</li>
+        <li>✅ 24/7 Customer Support</li>
+        <li>✅ Trusted by Thousands</li>
+        <li>✅ Expert Advice Available</li>
+      </ul>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="number">15+</div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="number">10K+</div>
+        <div class="label">Happy Customers</div>
+      </div>
+      <div class="stat-box">
+        <div class="number">100%</div>
+        <div class="label">Quality Guarantee</div>
+      </div>
+      <div class="stat-box">
+        <div class="number">50+</div>
+        <div class="label">Products Available</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IRON SHEETS SECTION -->
+  <div class="section">
+    <h2>🔩 Iron Sheets - Quality & Prices</h2>
+    <div class="products-grid">
+      <!-- New Iron Sheets -->
+      <div class="product-card">
+        <img src="box profile iron sheet.jpeg" alt="Box Profile Iron Sheet" class="product-img">
+        <h3>Box Profile Iron Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Ksh 400 <span class="unit">per metre</span></p>
+        <a href="https://wa.me/254762160866?text=Hello%20Kifaru%20Mabati%20Team%2C%0A%0AI%20would%20like%20to%20order%20the%20Box%20Profile%20Iron%20Sheet%20(400%20Ksh%20per%20metre).%20Please%20confirm%20availability%20and%20delivery%20details.%0A%0AThank%20you!" class="btn" style="width:100%;text-align:center;display:block" target="_blank">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="ordinary .jpeg" alt="Ordinary Iron Sheet" class="product-img">
+        <h3>Ordinary Iron Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Ksh 300 <span class="unit">per metre</span></p>
+        <a href="https://wa.me/254762160866?text=Hello%20Kifaru%20Mabati%20Team%2C%0A%0AI%20would%20like%20to%20order%20the%20Ordinary%20Iron%20Sheet%20(300%20Ksh%20per%20metre).%20Please%20confirm%20availability%20and%20delivery%20details.%0A%0AThank%20you!" class="btn" style="width:100%;text-align:center;display:block" target="_blank">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="corrugated iron sheet.jpeg" alt="Corrugated Iron Sheet" class="product-img">
+        <h3>Corrugated Iron Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Ksh 350 <span class="unit">per metre</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="versatile iron sheet.jpeg" alt="Versatile Iron Sheet" class="product-img">
+        <h3>Versatile Iron Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Ksh 600 <span class="unit">per metre</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="roman tile iron sheet.jpeg" alt="Roman Tile Iron Sheet" class="product-img">
+        <h3>Roman Tile Iron Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Ksh 500 <span class="unit">per metre</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="image 44.jpeg" alt="Box Profile Reject Sheet" class="product-img">
+        <h3>Box Profile Reject Sheet</h3>
+        <p class="product-type">💰 Affordable</p>
+        <p class="price">Ksh 200 <span class="unit">per metre</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="rejected.jpeg" alt="Ordinary Reject Sheet" class="product-img">
+        <h3>Ordinary Reject Sheet</h3>
+        <p class="product-type">💰 Affordable</p>
+        <p class="price">Ksh 150 <span class="unit">per metre</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+      
+      <div class="product-card">
+        <img src="Best Roofing Sheet Suppliers In Kerala - Roofmate.jpeg" alt="Premium Roofing Sheet" class="product-img">
+        <h3>Premium Roofing Sheet</h3>
+        <p class="product-type">✨ New</p>
+        <p class="price">Contact Us</p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <!-- Gauge 30 Profile Box -->
+      <div class="product-card">
+        <img src="image 43.jpeg" alt="Gauge 30 Profile Box 2m" class="product-img">
+        <h3>Gauge 30 Profile Box</h3>
+        <p class="product-type">📏 2m Length</p>
+        <p class="price">Ksh 400 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image 44.jpeg" alt="Gauge 30 Profile Box 2.5m" class="product-img">
+        <h3>Gauge 30 Profile Box</h3>
+        <p class="product-type">📏 2.5m Length</p>
+        <p class="price">Ksh 500 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image 45.jpeg" alt="Gauge 30 Profile Box 3m" class="product-img">
+        <h3>Gauge 30 Profile Box</h3>
+        <p class="product-type">📏 3m Length</p>
+        <p class="price">Ksh 600 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <!-- Ordinary Mabati -->
+      <div class="product-card">
+        <img src="ordinary mabati.jpeg" alt="Ordinary Mabati 2m" class="product-img">
+        <h3>Ordinary Mabati</h3>
+        <p class="product-type">📐 2m Length</p>
+        <p class="price">Ksh 300 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="ordinary mabati.jpeg" alt="Ordinary Mabati 2.5m" class="product-img">
+        <h3>Ordinary Mabati</h3>
+        <p class="product-type">📐 2.5m Length</p>
+        <p class="price">Ksh 350 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="ordinary mabati.jpeg" alt="Ordinary Mabati 3m" class="product-img">
+        <h3>Ordinary Mabati</h3>
+        <p class="product-type">📐 3m Length</p>
+        <p class="price">Ksh 450 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATER TANKS SECTION -->
+  <div class="section">
+    <h2>💧 Water Tanks - Sizes & Prices</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="1000L tank.jpeg" alt="1000L Water Tank" class="product-img">
+        <h3>1,000L Water Tank</h3>
+        <p class="product-type">💧 Standard Size</p>
+        <p class="price">KSh 6,500 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="1000L tank.jpeg" alt="2000L Water Tank" class="product-img">
+        <h3>2,000L Water Tank</h3>
+        <p class="product-type">💧 Standard Size</p>
+        <p class="price">KSh 9,400 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="TANK.jpeg" alt="3000L Water Tank" class="product-img">
+        <h3>3,000L Water Tank</h3>
+        <p class="product-type">💧 Standard Size</p>
+        <p class="price">KSh 13,200 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="1000L tank.jpeg" alt="4000L Water Tank" class="product-img">
+        <h3>4,000L Water Tank</h3>
+        <p class="product-type">💧 Standard Size</p>
+        <p class="price">KSh 17,400 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="5000L tank.jpeg" alt="5000L Water Tank" class="product-img">
+        <h3>5,000L Water Tank</h3>
+        <p class="product-type">💧 Popular Size</p>
+        <p class="price">KSh 24,000 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="5000L tank.jpeg" alt="6000L Water Tank" class="product-img">
+        <h3>6,000L Water Tank</h3>
+        <p class="product-type">💧 Large Size</p>
+        <p class="price">KSh 25,000 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="TANK.jpeg" alt="8000L Water Tank" class="product-img">
+        <h3>8,000L Water Tank</h3>
+        <p class="product-type">💧 Large Size</p>
+        <p class="price">KSh 30,200 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="10000L tank.jpeg" alt="10000L Water Tank" class="product-img">
+        <h3>10,000L Water Tank</h3>
+        <p class="product-type">💧 Extra Large</p>
+        <p class="price">KSh 40,500 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="TANK.jpeg" alt="Water Tank Standard" class="product-img">
+        <h3>16,000L Water Tank</h3>
+        <p class="product-type">💧 Industrial Size</p>
+        <p class="price">KSh 67,200 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="TANK 2.jpeg" alt="Water Tank Premium" class="product-img">
+        <h3>20,000L Water Tank</h3>
+        <p class="product-type">💧 Industrial Size</p>
+        <p class="price">KSh 90,200 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#06b6d4,#0891b2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:bold">24,000L</div>
+        <h3>24,000L Water Tank</h3>
+        <p class="product-type">💧 Industrial Size</p>
+        <p class="price">KSh 116,500 <span class="unit">each</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FENCING MATERIALS SECTION -->
+  <div class="section">
+    <h2>🔗 Fencing & Security Materials</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="chain link.jpeg" alt="Chain Link Fencing 4ft" class="product-img">
+        <h3>Chain Link Fencing</h3>
+        <p class="product-type">🔗 4 ft Height</p>
+        <p class="price">Ksh 1,800 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="chain link.jpeg" alt="Chain Link Fencing 5ft" class="product-img">
+        <h3>Chain Link Fencing</h3>
+        <p class="product-type">🔗 5 ft Height</p>
+        <p class="price">Ksh 2,200 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="chain link.jpeg" alt="Chain Link Fencing 6ft" class="product-img">
+        <h3>Chain Link Fencing</h3>
+        <p class="product-type">🔗 6 ft Height</p>
+        <p class="price">Ksh 2,500 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="chain link.jpeg" alt="Chain Link Fencing 7ft" class="product-img">
+        <h3>Chain Link Fencing</h3>
+        <p class="product-type">🔗 7 ft Height</p>
+        <p class="price">Ksh 3,200 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="chain link.jpeg" alt="Chain Link Fencing 8ft" class="product-img">
+        <h3>Chain Link Fencing</h3>
+        <p class="product-type">🔗 8 ft Height</p>
+        <p class="price">Ksh 3,500 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="barbed wire.jpeg" alt="Barbed Wire 480m" class="product-img">
+        <h3>Barbed Wire (20kg)</h3>
+        <p class="product-type">🔪 480m Roll</p>
+        <p class="price">Ksh 3,500 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="barbed wire.jpeg" alt="Barbed Wire 610m" class="product-img">
+        <h3>Barbed Wire (20kg)</h3>
+        <p class="product-type">🔪 610m Roll</p>
+        <p class="price">Ksh 4,200 <span class="unit">per roll</span></p>
+        <a href="tel:0762160866" class="btn" style="width:100%;text-align:center;display:block">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Gallery Images -->
+  <div class="section">
+    <h2>📸 Complete Product Gallery</h2>
+    <p style="text-align:center;color:var(--text-light);margin-bottom:1.5rem">View all our products and samples</p>
+    <div class="gallery-preview">
+      <img src="image 1.jpeg" alt="Sample" style="width:100%;max-width:800px;border-radius:12px;box-shadow:var(--shadow)">
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="gallery.html" class="btn btn-secondary">📸 View Full Gallery with All Images</a>
+    </div>
+  </div>
+
+  <!-- REVIEWS SECTION -->
+  <div class="section" id="reviews">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"Excellent quality iron sheets at unbeatable prices. The delivery was fast and free. Highly recommended!"</div>
+        <div class="author">John Kariuki</div>
+        <div class="role">Nairobi, Contractor</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"Best water tanks I've purchased. Durable, affordable, and the installation support was fantastic. 10/10!"</div>
+        <div class="author">Sarah Mwangi</div>
+        <div class="role">Kisumu, Business Owner</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"The customer service is outstanding. They helped me choose the right products for my project. Worth every shilling!"</div>
+        <div class="author">Moses Kipchoge</div>
+        <div class="role">Nakuru, Property Developer</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"Free delivery nationwide is a game changer! Plus the quality is consistently excellent. Been a customer for 3 years."</div>
+        <div class="author">Grace Ochieng</div>
+        <div class="role">Mombasa, Architect</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"Competitive pricing without compromising quality. Their fencing materials are top-notch. Perfect for security needs."</div>
+        <div class="author">David Kiplagat</div>
+        <div class="role">Eldoret, Farmer</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="text">"Professional team, reliable products, and exceptional support. They've been my go-to supplier for all building projects."</div>
+        <div class="author">Rebecca Wanjiru</div>
+        <div class="role">Thika, Contractor</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="gallery.html" class="btn btn-secondary" style="margin-right:.5rem">📸 View Full Gallery</a>
+    <a href="tel:0762160866" class="btn">📞 Place Your Order Now</a>
+    <a href="https://wa.me/254762160866" class="btn" style="background:#25D366;margin-left:.5rem">💬 WhatsApp Us</a>
+  </div>
+
+</div>
+
+<footer id="contact">
+  <p><strong style="font-size:1.3rem">KIFARU MABATI</strong></p>
+  <p>📞 Call/WhatsApp: <strong>0762160866</strong></p>
+  <p>Premium Iron Sheets • Water Tanks • Fencing Materials</p>
+  <p>✅ Free Delivery Nationwide | 🏭 Trusted Partner for Quality</p>
+  <p style="margin-top:1.5rem;font-size:.9rem;opacity:.8">© 2026 Kifaru Mabati. All Rights Reserved. | Quality Guaranteed</p>
+</footer>
+
+<div class="contact-bar">
+  <a href="tel:0762160866" title="Call us">☎️</a>
+  <a href="https://wa.me/254762160866" title="WhatsApp us" target="_blank">💬</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

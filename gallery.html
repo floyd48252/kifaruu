@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery - Kifaru Mabati</title>
+<style>
+  :root{
+    --primary:#0f172a;
+    --secondary:#1e40af;
+    --accent:#f59e0b;
+    --bg:#ffffff;
+    --bg-light:#f8fafc;
+    --text:#1f2937;
+    --text-light:#6b7280;
+    --card:#ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Segoe UI',sans-serif}
+  body{background:var(--bg-light);color:var(--text);line-height:1.6}
+  
+  /* Navigation */
+  nav{background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100}
+  nav ul{display:flex;justify-content:center;gap:3rem;padding:1rem;list-style:none;max-width:1200px;margin:auto}
+  nav a{text-decoration:none;color:var(--text);font-weight:600;transition:color .3s;font-size:.95rem;padding:.5rem}
+  nav a:hover{color:var(--accent)}
+  nav a.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3rem}
+  
+  header{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#fff;padding:4rem 1rem 3rem;text-align:center;box-shadow:var(--shadow-lg)}
+  header img{max-width:100%;height:auto}
+  header h1{font-size:3rem;margin-bottom:.5rem;font-weight:800;letter-spacing:-.5px}
+  header p{opacity:.95;font-size:1.1rem;margin:.3rem 0;font-weight:500}
+  
+  .container{max-width:1400px;margin:auto;padding:3rem 1rem}
+  h2{color:var(--primary);margin-bottom:2rem;text-align:center;font-size:2rem;font-weight:700;position:relative;padding-bottom:1rem}
+  h2::after{content:'';width:60px;height:4px;background:var(--accent);position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:2px}
+  
+  /* Filter Buttons */
+  .filter-section{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+  .filter-btn{background:var(--card);color:var(--text);border:2px solid var(--text-light);padding:.8rem 1.5rem;border-radius:8px;cursor:pointer;font-weight:600;transition:all .3s ease}
+  .filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  
+  /* Gallery Grid */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem}
+  
+  .gallery-item{position:relative;overflow:hidden;border-radius:12px;box-shadow:var(--shadow);transition:all .3s ease;cursor:pointer;height:250px}
+  .gallery-item:hover{transform:scale(1.05);box-shadow:var(--shadow-lg)}
+  .gallery-item:hover .overlay{opacity:1}
+  .gallery-item:hover img{transform:scale(1.1)}
+  
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+  
+  .gallery-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);color:#fff;padding:1.5rem 1rem;transform:translateY(0);transition:transform .3s ease}
+  .gallery-item:hover .gallery-label{transform:translateY(-5px)}
+  .gallery-label h3{font-size:1rem;margin:0;font-weight:700}
+  
+  .overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(245,158,11,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;font-weight:bold;color:#fff;font-size:1.2rem}
+  
+  /* Modal */
+  .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.9);animation:fadeIn .3s}
+  .modal-content{position:relative;margin:auto;display:block;max-width:90%;max-height:80vh;top:50%;transform:translateY(-50%)}
+  .modal-content img{width:100%;height:auto}
+  .close{position:absolute;top:20px;right:40px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;transition:color .3s;z-index:1001}
+  .close:hover{color:var(--accent)}
+  .modal-title{color:#fff;text-align:center;margin-top:1rem;font-size:1.1rem}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  
+  footer{background:var(--primary);color:#fff;text-align:center;padding:3rem 1rem;margin-top:5rem}
+  footer p{margin:.5rem 0}
+  
+  .contact-bar{position:fixed;bottom:20px;right:20px;display:flex;gap:.5rem;z-index:999}
+  .contact-bar a{background:var(--accent);color:#fff;padding:1.2rem;border-radius:50%;text-decoration:none;font-weight:bold;box-shadow:var(--shadow-lg);transition:transform .3s ease,background .3s ease;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+  .contact-bar a:hover{transform:scale(1.15);background:var(--secondary)}
+  
+  .back-link{display:inline-block;margin-bottom:2rem;color:var(--accent);text-decoration:none;font-weight:600;transition:color .3s}
+  .back-link:hover{color:var(--secondary)}
+  
+  /* TABLET - 768px and below */
+  @media(max-width:768px){
+    header{padding:3rem 1rem 2rem}
+    header h1{font-size:2rem;margin-bottom:.5rem}
+    header p{font-size:1rem}
+    header img{width:120px;height:120px}
+    h2{font-size:1.8rem;margin-bottom:1.5rem}
+    nav ul{gap:1rem;flex-wrap:wrap;padding:.8rem}
+    nav a{font-size:.9rem}
+    .container{padding:2rem 1rem}
+    .filter-section{gap:.8rem;margin-bottom:1.5rem}
+    .filter-btn{padding:.7rem 1.2rem;font-size:.9rem}
+    .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.2rem}
+    .gallery-item{height:180px}
+    .gallery-label h3{font-size:.95rem}
+    .close{font-size:30px;top:10px;right:20px}
+    .modal-content{max-width:100%;max-height:60vh}
+    .back-link{font-size:.95rem}
+  }
+
+  /* MOBILE - 480px and below */
+  @media(max-width:480px){
+    header{padding:2rem 0.8rem 1.5rem}
+    header h1{font-size:1.6rem;letter-spacing:0}
+    header p{font-size:.85rem}
+    header img{width:100px;height:100px;margin-bottom:.8rem}
+    h2{font-size:1.4rem;padding-bottom:.8rem}
+    h2::after{width:50px}
+    nav{background:var(--bg)}
+    nav ul{gap:.8rem;padding:.5rem .5rem;justify-content:flex-start;overflow-x:auto}
+    nav a{font-size:.75rem;padding:.3rem .6rem}
+    .container{padding:1.5rem 0.8rem}
+    .filter-section{gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center}
+    .filter-btn{padding:.6rem 1rem;font-size:.8rem;border-radius:6px}
+    .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.8rem}
+    .gallery-item{height:120px;border-radius:8px}
+    .gallery-label{padding:0.8rem 0.5rem}
+    .gallery-label h3{font-size:.75rem}
+    .overlay{font-size:1rem}
+    .close{font-size:25px;top:8px;right:15px}
+    .modal-content{max-width:95%;max-height:50vh}
+    .modal-title{font-size:1rem;margin-top:.5rem}
+    .back-link{font-size:.9rem;margin-bottom:1.5rem}
+    footer{padding:2rem 0.8rem}
+  }
+
+  /* SMALL PHONES - 360px and below */
+  @media(max-width:360px){
+    header h1{font-size:1.4rem}
+    header img{width:90px;height:90px}
+    h2{font-size:1.2rem}
+    nav a{font-size:.7rem;padding:.2rem .4rem}
+    .container{padding:1rem 0.6rem}
+    .filter-section{gap:.4rem}
+    .filter-btn{padding:.5rem 0.8rem;font-size:.7rem}
+    .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:0.6rem}
+    .gallery-item{height:100px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="index.html#about">About Us</a></li>
+    <li><a href="index.html#reviews">Reviews</a></li>
+    <li><a href="gallery.html" class="active">📸 Gallery</a></li>
+    <li><a href="contact.html">📧 Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <img src="logo.jpeg" alt="Kifaru Mabati Logo" style="width:150px;height:150px;object-fit:cover;border-radius:50%;margin-bottom:1rem;box-shadow:0 5px 20px rgba(0,0,0,0.2)">
+  <h1>📸 Product Gallery</h1>
+  <p>Explore our complete range of premium building materials</p>
+</header>
+
+<div class="container">
+  <a href="index.html" class="back-link">← Back to Home</a>
+  
+  <h2>All Products Gallery</h2>
+  
+  <div class="filter-section">
+    <button class="filter-btn active" data-filter="all">All Products</button>
+    <button class="filter-btn" data-filter="iron-sheets">Iron Sheets</button>
+    <button class="filter-btn" data-filter="tanks">Water Tanks</button>
+    <button class="filter-btn" data-filter="fencing">Fencing</button>
+    <button class="filter-btn" data-filter="samples">Samples</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Iron Sheets -->
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="box profile iron sheet.jpeg" alt="Box Profile Iron Sheet">
+      <div class="gallery-label"><h3>Box Profile Iron Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="corrugated iron sheet.jpeg" alt="Corrugated Iron Sheet">
+      <div class="gallery-label"><h3>Corrugated Iron Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="ordinary iron sheet .jpeg" alt="Ordinary Iron Sheet">
+      <div class="gallery-label"><h3>Ordinary Iron Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="roman tile iron sheet.jpeg" alt="Roman Tile Iron Sheet">
+      <div class="gallery-label"><h3>Roman Tile Iron Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="versatile iron sheet.jpeg" alt="Versatile Iron Sheet">
+      <div class="gallery-label"><h3>Versatile Iron Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="box profile reject iron sheet .jpeg" alt="Box Profile Reject Sheet">
+      <div class="gallery-label"><h3>Box Profile Reject Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="ordinary rejected iron sheet.jpeg" alt="Ordinary Reject Sheet">
+      <div class="gallery-label"><h3>Ordinary Reject Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="iron-sheets">
+      <img src="Best Roofing Sheet Suppliers In Kerala - Roofmate.jpeg" alt="Premium Roofing Sheet">
+      <div class="gallery-label"><h3>Premium Roofing Sheet</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+
+    <!-- Water Tanks -->
+    <div class="gallery-item" data-category="tanks">
+      <img src="1000L tank.jpeg" alt="1000L Water Tank">
+      <div class="gallery-label"><h3>1,000L Water Tank</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="tanks">
+      <img src="5000L tank.jpeg" alt="5000L Water Tank">
+      <div class="gallery-label"><h3>5,000L Water Tank</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="tanks">
+      <img src="10000L tank.jpeg" alt="10000L Water Tank">
+      <div class="gallery-label"><h3>10,000L Water Tank</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="tanks">
+      <img src="TANK.jpeg" alt="Water Tank - Standard">
+      <div class="gallery-label"><h3>Water Tank - Standard</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="tanks">
+      <img src="TANK 2.jpeg" alt="Water Tank - Premium">
+      <div class="gallery-label"><h3>Water Tank - Premium</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+
+    <!-- Fencing -->
+    <div class="gallery-item" data-category="fencing">
+      <img src="barbed wire.jpeg" alt="Barbed Wire">
+      <div class="gallery-label"><h3>Barbed Wire</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="fencing">
+      <img src="chain link.jpeg" alt="Chain Link Fencing">
+      <div class="gallery-label"><h3>Chain Link Fencing</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+
+    <!-- Samples -->
+    <div class="gallery-item" data-category="samples">
+      <img src="image 1.jpeg" alt="Product Sample 1">
+      <div class="gallery-label"><h3>Product Sample 1</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 2.jpeg" alt="Product Sample 2">
+      <div class="gallery-label"><h3>Product Sample 2</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 3.jpeg" alt="Product Sample 3">
+      <div class="gallery-label"><h3>Product Sample 3</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 4.jpeg" alt="Product Sample 4">
+      <div class="gallery-label"><h3>Product Sample 4</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 5.jpeg" alt="Product Sample 5">
+      <div class="gallery-label"><h3>Product Sample 5</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 6.jpeg" alt="Product Sample 6">
+      <div class="gallery-label"><h3>Product Sample 6</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 7.jpeg" alt="Product Sample 7">
+      <div class="gallery-label"><h3>Product Sample 7</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 8.jpeg" alt="Product Sample 8">
+      <div class="gallery-label"><h3>Product Sample 8</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image.jpeg" alt="Product Sample">
+      <div class="gallery-label"><h3>Product Sample</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 1.jpeg" alt="Sheet Sample 1">
+      <div class="gallery-label"><h3>Sheet Sample 1</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 2.jpeg" alt="Sheet Sample 2">
+      <div class="gallery-label"><h3>Sheet Sample 2</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 3.jpeg" alt="Sheet Sample 3">
+      <div class="gallery-label"><h3>Sheet Sample 3</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 4.jpeg" alt="Sheet Sample 4">
+      <div class="gallery-label"><h3>Sheet Sample 4</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 5.jpeg" alt="Sheet Sample 5">
+      <div class="gallery-label"><h3>Sheet Sample 5</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 6.jpeg" alt="Sheet Sample 6">
+      <div class="gallery-label"><h3>Sheet Sample 6</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 7.jpeg" alt="Sheet Sample 7">
+      <div class="gallery-label"><h3>Sheet Sample 7</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 8.jpeg" alt="Sheet Sample 8">
+      <div class="gallery-label"><h3>Sheet Sample 8</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 9.jpeg" alt="Sheet Sample 9">
+      <div class="gallery-label"><h3>Sheet Sample 9</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="sheet 10.jpeg" alt="Sheet Sample 10">
+      <div class="gallery-label"><h3>Sheet Sample 10</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+    <div class="gallery-item" data-category="samples">
+      <img src="image 33.jpeg" alt="Product Sample 33">
+      <div class="gallery-label"><h3>Product Sample 33</h3></div>
+      <div class="overlay">VIEW</div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <span class="close">&times;</span>
+  <img id="modalImage" src="" alt="">
+  <div class="modal-title" id="modalTitle"></div>
+</div>
+
+<footer>
+  <p><strong style="font-size:1.3rem">KIFARU MABATI</strong></p>
+  <p>📞 Call/WhatsApp: <strong>0762160866</strong></p>
+  <p>Premium Iron Sheets • Water Tanks • Fencing Materials</p>
+  <p>✅ Free Delivery Nationwide | 🏭 Trusted Partner for Quality</p>
+  <p style="margin-top:1.5rem;font-size:.9rem;opacity:.8">© 2026 Kifaru Mabati. All Rights Reserved.</p>
+</footer>
+
+<div class="contact-bar">
+  <a href="tel:0762160866" title="Call us">☎️</a>
+  <a href="https://wa.me/254762160866" title="WhatsApp us" target="_blank">💬</a>
+</div>
+
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const filter = btn.dataset.filter;
+      galleryItems.forEach(item => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'block';
+          setTimeout(() => item.style.opacity = '1', 10);
+        } else {
+          item.style.opacity = '0';
+          setTimeout(() => item.style.display = 'none', 300);
+        }
+      });
+    });
+  });
+  
+  // Modal functionality
+  const modal = document.getElementById('modal');
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const closeBtn = document.querySelector('.close');
+  
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      const title = item.querySelector('h3').textContent;
+      modalImage.src = img.src;
+      modalTitle.textContent = title;
+      modal.style.display = 'block';
+    });
+  });
+  
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+  
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
+</body>
+</html>
